@@ -339,7 +339,10 @@
 <section class="shapes" aria-label="From command to context">
   <div class="shapes-inner">
     <div class="story-media">
-      <video src="emet-original-shapes.mp4" poster="emet-original-shapes-poster.jpg" autoplay loop muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+      <video poster="emet-original-shapes-poster.jpg" autoplay loop muted playsinline preload="auto" aria-hidden="true" tabindex="-1">
+        <source src="emet-original-shapes-mobile.mp4" media="(max-width: 640px)">
+        <source src="emet-original-shapes.mp4">
+      </video>
       <div class="story-tag">
         <p class="tag-title">From command to context</p>
         <p class="tag-sub">Human Insight. Digital Agency.</p>

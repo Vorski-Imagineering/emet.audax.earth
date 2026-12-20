@@ -1,0 +1,43 @@
+---
+/* `email`: the "Email" link under Connect (some live pages omit it); `privacy`: the Privacy
+   link under Connect (the privacy page shows it). Both keep the live pages exactly as they were. */
+import { href } from '../lib/routes';
+import { site } from '../site.config';
+interface Props { email?: boolean; privacy?: boolean }
+const { email = true, privacy = false } = Astro.props;
+const [linkedin, youtube] = site.organization.sameAs;
+---
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="/aleph-light.png" alt="" aria-hidden="true">
+      <p>A Living Lab for <span style="white-space: nowrap">Human–AI</span> Collaboration</p>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href={href('home')}>Home</a></li>
+        <li><a href={href('lab')}>Lab</a></li>
+        <li><a href={href('team')}>Team</a></li>
+        <li><a href={href('blog')}>Blog</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <ul>
+        <li><a href={href('contact')}>Let’s Talk</a></li>
+        {email && <li><a href={`mailto:${site.email}`}>Email</a></li>}
+        {privacy && <li><a href={href('privacy')}>Privacy</a></li>}
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Follow the Lab</h4>
+      <ul class="social footer-social"><li><a class="social-link" href={linkedin} target="_blank" rel="noopener" aria-label="EMET on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="3.5"></rect><path d="M7.5 10.5v6M7.5 7.4v.1M11.2 16.5v-6M11.2 13.2c0-1.7 1-2.9 2.6-2.9s2.4 1 2.4 2.7v3.5"></path></svg><span class="social-name">LinkedIn</span></a></li><li><span class="social-link" title="X: link coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5l15 15M19.5 4.5l-15 15"></path></svg><span class="social-name">X</span></span></li><li><a class="social-link" href={youtube} target="_blank" rel="noopener" aria-label="EMET on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"></rect><path class="fill" d="M10.2 9.3l4.8 2.7-4.8 2.7z"></path></svg><span class="social-name">YouTube</span></a></li></ul>
+      <p class="social-note">X coming soon</p>
+    </div>
+  </div>
+  <div class="footer-base">
+    <span>© 2026 EMET</span>
+    <span>emet.audax.earth</span>
+  </div>
+</footer>

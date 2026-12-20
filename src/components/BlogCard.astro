@@ -1,0 +1,20 @@
+---
+/* One card on the blog page. Video posts use the video slot (title card with a play mark). */
+import { cardMeta, urlOf, type Post } from '../lib/posts';
+interface Props { post: Post; featured?: boolean }
+const { post: p, featured = false } = Astro.props;
+const d = p.data;
+const img = `/${d.cardImage ?? d.image}`;
+const alt = d.cardImageAlt ?? d.imageAlt;
+---
+<a class={featured ? 'card featured' : 'card'} href={urlOf(p)} data-cat={d.kind}>
+  {d.kind === 'video'
+    ? <div class="video-slot" style="border-radius:0"><img src={img} alt={alt} loading="lazy" width={d.cardImageWidth} height={d.cardImageHeight}><span class="play"></span></div>
+    : <span class="photo-mark" style={d.cardFlat ? 'border-radius:0' : undefined}><img src={img} alt={alt} loading="lazy" width={d.cardImageWidth} height={d.cardImageHeight}></span>}
+  <div class="card-body">
+    <span class="card-meta">{cardMeta(p)}</span>
+    <h3>{d.cardTitle}</h3>
+    <p>{d.cardText}</p>
+    <span class="more">Read more &rarr;</span>
+  </div>
+</a>

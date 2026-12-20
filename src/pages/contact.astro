@@ -1,0 +1,78 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base page="contact" invite={false}>
+  <section class="intro">
+    <div class="intro-inner">
+      <p class="mv-label">Let’s Talk</p>
+      <h1>Let’s Build Collaboration That Works</h1>
+      <p class="lead">Whether you are exploring AI agents for your organisation, want to follow our research, or simply want to think out loud with us, we would be glad to hear from you.</p>
+    </div>
+  </section>
+  <section class="light-band">
+    <div class="contact-split">
+      <div class="contact-side">
+        <p class="mv-label">Reasons to Reach Out</p>
+        <ul class="reasons">
+          <li><strong>Work with us</strong><span>Bring human–AI collaboration into your organisation, designed with context and care.</span></li>
+          <li><strong>Research together</strong><span>Share a question, a case or a partnership idea for the lab.</span></li>
+          <li><strong>Speaking and workshops</strong><span>Invite us to talk about the golem, trust, and agents that read the room.</span></li>
+        </ul>
+        <div class="contact-direct">
+          <p class="mv-label">Or Reach Us Directly</p>
+          <p class="direct-line"><span>Email</span><a href="mailto:emet.living.lab@gmail.com">emet.living.lab@gmail.com</a></p>
+          <p class="mv-label" style="margin-top:1.75rem">Follow the Lab</p>
+          <ul class="social"><li><a class="social-link" href="https://www.linkedin.com/company/emet-a-living-lab/" target="_blank" rel="noopener" aria-label="EMET on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="3.5"></rect><path d="M7.5 10.5v6M7.5 7.4v.1M11.2 16.5v-6M11.2 13.2c0-1.7 1-2.9 2.6-2.9s2.4 1 2.4 2.7v3.5"></path></svg><span class="social-name">LinkedIn</span></a></li><li><span class="social-link" title="X: link coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5l15 15M19.5 4.5l-15 15"></path></svg><span class="social-name">X</span></span></li><li><a class="social-link" href="https://www.youtube.com/@EMET-a-Living-Lab" target="_blank" rel="noopener" aria-label="EMET on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"></rect><path class="fill" d="M10.2 9.3l4.8 2.7-4.8 2.7z"></path></svg><span class="social-name">YouTube</span></a></li></ul>
+        </div>
+      </div>
+      <form class="contact-form" id="contact-form">
+        <div class="row2">
+          <label>Name<input type="text" name="name" autocomplete="name" placeholder="Your name"></label>
+          <label>Email<input type="email" name="email" autocomplete="email" placeholder="Your work email"></label>
+        </div>
+        <label>Organisation<input type="text" name="org" autocomplete="organization" placeholder="Where you work (optional)"></label>
+        <label>What would you like to talk about?
+          <select name="topic">
+            <option>Working with EMET</option>
+            <option>Research collaboration</option>
+            <option>Speaking or a workshop</option>
+            <option>Something else</option>
+          </select>
+        </label>
+        <label>Message<textarea name="message" rows="5" required="" placeholder="Tell us a little about what you have in mind"></textarea></label>
+        <button type="submit">Send Message</button>
+        <p class="form-note" id="contact-note" role="status">Your email app should open with your message ready to send. If nothing opens, write to <a href="mailto:emet.living.lab@gmail.com">emet.living.lab@gmail.com</a> directly.</p>
+        <p class="form-fine" id="contact-store-note" hidden="">Messages sent through this form are stored in a private spreadsheet that only the EMET team can open. We use them only to reply to you.</p>
+      </form>
+    </div>
+  </section>
+  <script is:inline>
+  (function () {
+    var TO = "emet.living.lab@gmail.com";
+    function open(subject, body) {
+      window.location.href = "mailto:" + TO + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    }
+    // Let's Talk messages are appended to a Google Sheet through a Google Apps Script web app.
+    // Paste the web app URL here once it is deployed; until then the form falls back to email.
+    var CONTACT_ENDPOINT = "";
+    var cf = document.getElementById("contact-form");
+    if (CONTACT_ENDPOINT) { var sn = document.getElementById("contact-store-note"); if (sn) sn.hidden = false; }
+    if (cf) cf.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var f = cf.elements, note = document.getElementById("contact-note");
+      function viaEmail() {
+        open("EMET Let's Talk: " + f.topic.value,
+          f.message.value + "\n\n--\nName: " + f.name.value + "\nEmail: " + f.email.value + "\nOrganisation: " + f.org.value);
+        note.textContent = "Your email app should open with your message ready to send. If nothing opens, write to " + TO + " directly.";
+      }
+      note.classList.add("show");
+      if (!CONTACT_ENDPOINT) { viaEmail(); return; }
+      note.textContent = "Sending...";
+      fetch(CONTACT_ENDPOINT, { method: "POST", mode: "no-cors", body: new URLSearchParams({
+        kind: "contact", name: f.name.value, email: f.email.value, org: f.org.value, topic: f.topic.value, message: f.message.value }) })
+        .then(function () { note.textContent = "Thank you. We have your message and will be in touch."; cf.reset(); })
+        .catch(viaEmail);
+    });
+  })();
+  </script>
+</Base>

@@ -1,0 +1,22 @@
+---
+/* Branded not-found page. GitHub Pages serves dist/404.html with status 404 for any path
+   that does not exist. Not in the sitemap (noindex). */
+import Base from '../layouts/Base.astro';
+import { navPages, href } from '../lib/routes';
+---
+<Base title="Page not found · EMET" description="This page does not exist on EMET." noindex invite={false}>
+  <section class="intro">
+    <div class="intro-inner">
+      <p class="mv-label">404 · Not found</p>
+      <h1>This page is not here</h1>
+      <p class="lead">It may have moved, or the address may be mistyped. These pages are here:</p>
+    </div>
+  </section>
+  <section class="light-band">
+    <div class="lab-inner">
+      <ul>
+        {navPages().map((p) => <li><a href={href(p.key)}>{p.label}</a></li>)}
+      </ul>
+    </div>
+  </section>
+</Base>

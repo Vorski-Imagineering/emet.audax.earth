@@ -1,0 +1,76 @@
+---
+import Plain from '../../layouts/Plain.astro';
+---
+<Plain title="Journal — EMET" description="How EMET has changed and what it has learned." path="/journal/" noindex>
+  <p class="back"><a href="/">← Home</a></p>
+
+  <h1>Journal</h1>
+
+  <ul>
+    <li>
+      <span class="entry-date">2026-09-23</span>
+      <a href="2026-09-23-testing-and-consent.html">Testing Tokens and Memory Consent</a>
+    </li>
+  </ul>
+</Plain>
+
+<style is:global>
+:root {
+  --bg: #faf9f7;
+  --fg: #1a1918;
+  --muted: #6b6762;
+  --rule: #ddd8d1;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #12110f;
+    --fg: #f2efe9;
+    --muted: #9a938a;
+    --rule: #2e2b27;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 2rem 16px;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: ui-serif, Georgia, "Times New Roman", serif;
+  max-width: 45rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+h1 {
+  margin: 0 0 2rem 0;
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+.back {
+  display: inline-block;
+  margin-bottom: 2rem;
+  font-size: 0.9rem;
+}
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+li {
+  margin-bottom: 1.5rem;
+}
+a {
+  color: var(--fg);
+  text-decoration: underline;
+}
+a:visited {
+  color: var(--muted);
+}
+.entry-date {
+  display: block;
+  color: var(--muted);
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.25rem;
+}
+</style>

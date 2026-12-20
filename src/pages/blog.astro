@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import BlogCard from '../components/BlogCard.astro';
+import { allPosts } from '../lib/posts';
+const posts = await allPosts();
+const [featured, ...rest] = posts;
+---
+<Base page="blog">
+  <section class="intro">
+    <div class="intro-inner">
+      <p class="mv-label">Blog</p>
+      <h1>Notes from the Lab</h1>
+      <p class="lead">Essays, working notes and research from our living lab on human–AI collaboration. Videos from our YouTube channel will appear here too.</p>
+    </div>
+  </section>
+  <section class="light-band">
+    <div class="lab-inner">
+      <div class="filters" role="group" aria-label="Filter posts"><button type="button" class="on" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="essay" aria-pressed="false">Essays</button><button type="button" data-filter="lab" aria-pressed="false">Lab Notes</button><button type="button" data-filter="video" aria-pressed="false">Videos</button></div>
+      <BlogCard post={featured} featured />
+      <div class="cards">
+        {rest.map((p) => <BlogCard post={p} />)}
+      </div>
+      <div class="open-notes" style="background:#2c332c">
+            <div>
+              <h3 style="color:#eef0e9">Follow the lab</h3>
+              <p style="color:#c9d3c9">New notes, videos and findings, on LinkedIn, X and YouTube.</p>
+            </div>
+            <div class="strip-right"><ul class="social on-dark"><li><a class="social-link" href="https://www.linkedin.com/company/emet-a-living-lab/" target="_blank" rel="noopener" aria-label="EMET on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="3.5"></rect><path d="M7.5 10.5v6M7.5 7.4v.1M11.2 16.5v-6M11.2 13.2c0-1.7 1-2.9 2.6-2.9s2.4 1 2.4 2.7v3.5"></path></svg><span class="social-name">LinkedIn</span></a></li><li><span class="social-link" title="X: link coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5l15 15M19.5 4.5l-15 15"></path></svg><span class="social-name">X</span></span></li><li><a class="social-link" href="https://www.youtube.com/@EMET-a-Living-Lab" target="_blank" rel="noopener" aria-label="EMET on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"></rect><path class="fill" d="M10.2 9.3l4.8 2.7-4.8 2.7z"></path></svg><span class="social-name">YouTube</span></a></li></ul></div>
+          </div>
+    </div>
+  </section>
+  <script is:inline>
+    (function () {
+      var btns = document.querySelectorAll('.filters button'), cards = document.querySelectorAll('[data-cat]');
+      btns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var f = b.dataset.filter;
+          btns.forEach(function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
+          cards.forEach(function (c) { c.hidden = !(f === 'all' || c.dataset.cat === f); });
+        });
+      });
+    })();
+  </script>
+</Base>

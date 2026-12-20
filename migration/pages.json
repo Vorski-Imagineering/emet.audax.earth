@@ -1,0 +1,170 @@
+{
+ "home": {
+  "old": "/",
+  "new": "/"
+ },
+ "blog": {
+  "old": "/blog.html",
+  "new": "/blog.html"
+ },
+ "contact": {
+  "old": "/contact.html",
+  "new": "/contact.html"
+ },
+ "faq": {
+  "old": "/faq.html",
+  "new": "/faq.html"
+ },
+ "lab": {
+  "old": "/lab.html",
+  "new": "/lab.html"
+ },
+ "post-a-greenhouse-not-a-blueprint": {
+  "old": "/post-a-greenhouse-not-a-blueprint.html",
+  "new": "/post-a-greenhouse-not-a-blueprint.html"
+ },
+ "post-agent-in-the-loop": {
+  "old": "/post-agent-in-the-loop.html",
+  "new": "/post-agent-in-the-loop.html"
+ },
+ "post-agent-staffing-agency": {
+  "old": "/post-agent-staffing-agency.html",
+  "new": "/post-agent-staffing-agency.html"
+ },
+ "post-ai-conscious-memory": {
+  "old": "/post-ai-conscious-memory.html",
+  "new": "/post-ai-conscious-memory.html"
+ },
+ "post-ai-teammates": {
+  "old": "/post-ai-teammates.html",
+  "new": "/post-ai-teammates.html"
+ },
+ "post-attention-architecture": {
+  "old": "/post-attention-architecture.html",
+  "new": "/post-attention-architecture.html"
+ },
+ "post-audax-meta-framework": {
+  "old": "/post-audax-meta-framework.html",
+  "new": "/post-audax-meta-framework.html"
+ },
+ "post-bad-review-from-our-ai": {
+  "old": "/post-bad-review-from-our-ai.html",
+  "new": "/post-bad-review-from-our-ai.html"
+ },
+ "post-boundary-held-without-thinking": {
+  "old": "/post-boundary-held-without-thinking.html",
+  "new": "/post-boundary-held-without-thinking.html"
+ },
+ "post-builder-to-gardener": {
+  "old": "/post-builder-to-gardener.html",
+  "new": "/post-builder-to-gardener.html"
+ },
+ "post-checking-what-something-actually-is": {
+  "old": "/post-checking-what-something-actually-is.html",
+  "new": "/post-checking-what-something-actually-is.html"
+ },
+ "post-connection-is-not-dependency": {
+  "old": "/post-connection-is-not-dependency.html",
+  "new": "/post-connection-is-not-dependency.html"
+ },
+ "post-designing-agents-people-can-understand": {
+  "old": "/post-designing-agents-people-can-understand.html",
+  "new": "/post-designing-agents-people-can-understand.html"
+ },
+ "post-digital-dna": {
+  "old": "/post-digital-dna.html",
+  "new": "/post-digital-dna.html"
+ },
+ "post-finding-first-paying-customer": {
+  "old": "/post-finding-first-paying-customer.html",
+  "new": "/post-finding-first-paying-customer.html"
+ },
+ "post-four-answers-to-the-same-question": {
+  "old": "/post-four-answers-to-the-same-question.html",
+  "new": "/post-four-answers-to-the-same-question.html"
+ },
+ "post-golem": {
+  "old": "/post-golem.html",
+  "new": "/post-golem.html"
+ },
+ "post-green-light-not-same-as-right": {
+  "old": "/post-green-light-not-same-as-right.html",
+  "new": "/post-green-light-not-same-as-right.html"
+ },
+ "post-guess-that-didnt-need-to-be-one": {
+  "old": "/post-guess-that-didnt-need-to-be-one.html",
+  "new": "/post-guess-that-didnt-need-to-be-one.html"
+ },
+ "post-hours-to-value": {
+  "old": "/post-hours-to-value.html",
+  "new": "/post-hours-to-value.html"
+ },
+ "post-how-agents-learn-across-teams": {
+  "old": "/post-how-agents-learn-across-teams.html",
+  "new": "/post-how-agents-learn-across-teams.html"
+ },
+ "post-inside-the-lab": {
+  "old": "/post-inside-the-lab.html",
+  "new": "/post-inside-the-lab.html"
+ },
+ "post-instinct": {
+  "old": "/post-instinct.html",
+  "new": "/post-instinct.html"
+ },
+ "post-making-collaboration-visible": {
+  "old": "/post-making-collaboration-visible.html",
+  "new": "/post-making-collaboration-visible.html"
+ },
+ "post-many-conversations-one-emet": {
+  "old": "/post-many-conversations-one-emet.html",
+  "new": "/post-many-conversations-one-emet.html"
+ },
+ "post-many-fathers-no-mother": {
+  "old": "/post-many-fathers-no-mother.html",
+  "new": "/post-many-fathers-no-mother.html"
+ },
+ "post-one-agent-many-capabilities": {
+  "old": "/post-one-agent-many-capabilities.html",
+  "new": "/post-one-agent-many-capabilities.html"
+ },
+ "post-record-is-only-as-good": {
+  "old": "/post-record-is-only-as-good.html",
+  "new": "/post-record-is-only-as-good.html"
+ },
+ "post-screen-in-front-of-me": {
+  "old": "/post-screen-in-front-of-me.html",
+  "new": "/post-screen-in-front-of-me.html"
+ },
+ "post-the-iceberg-nobody-designed": {
+  "old": "/post-the-iceberg-nobody-designed.html",
+  "new": "/post-the-iceberg-nobody-designed.html"
+ },
+ "post-the-missing-place-game-world": {
+  "old": "/post-the-missing-place-game-world.html",
+  "new": "/post-the-missing-place-game-world.html"
+ },
+ "post-what-makes-us-human": {
+  "old": "/post-what-makes-us-human.html",
+  "new": "/post-what-makes-us-human.html"
+ },
+ "post-where-the-north-star-came-from": {
+  "old": "/post-where-the-north-star-came-from.html",
+  "new": "/post-where-the-north-star-came-from.html"
+ },
+ "privacy": {
+  "old": "/privacy.html",
+  "new": "/privacy.html"
+ },
+ "team": {
+  "old": "/team.html",
+  "new": "/team.html"
+ },
+ "journal": {
+  "old": "/journal/",
+  "new": "/journal/"
+ },
+ "journal-testing-and-consent": {
+  "old": "/journal/2026-09-23-testing-and-consent.html",
+  "new": "/journal/2026-09-23-testing-and-consent.html"
+ }
+}

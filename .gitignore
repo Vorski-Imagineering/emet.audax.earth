@@ -5,3 +5,10 @@ dist/
 .env
 .worktrees/
 .mcp.json
+.astro/
+public/*
+!public/.nojekyll
+migration/baseline/*/
+migration/compare/
+migration/*.log
+migration/preview.log

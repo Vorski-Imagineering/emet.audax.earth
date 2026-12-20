@@ -1,0 +1,84 @@
+---
+/* Every page's document: head, the fixed menu bar, <main>, the invite band, the footer and
+   the menu script. Pages pass `page` (a key in lib/routes.ts) and get title, description,
+   canonical and share card from the registry; posts pass their own fields.
+   The look is the old global stylesheet (docs/site.css) until the switch-over, plus the
+   tokens from brand/tokens.json for anything new. */
+import '../styles/tokens.css';
+import '../../docs/site.css';
+import Head from '../components/Head.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import Invite from '../components/Invite.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { route, type RouteKey } from '../lib/routes';
+import { site } from '../site.config';
+import { organization, website } from '../lib/structured-data';
+
+interface Props {
+  page?: RouteKey;
+  /** Nav item to mark current (posts: 'blog'). Defaults to `page`. */
+  current?: RouteKey;
+  title?: string;
+  description?: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  path?: string;
+  image?: string;
+  imageAlt?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  type?: 'website' | 'article';
+  author?: string;
+  published?: string;
+  noindex?: boolean;
+  inter600?: boolean;
+  jsonLd?: Record<string, unknown>[];
+  /** The "Building AI that works with people" band above the footer. */
+  invite?: boolean;
+  footerEmail?: boolean;
+  footerPrivacy?: boolean;
+  /** false: the page draws its own chrome (journal). */
+  chrome?: boolean;
+  /** false: no <main> wrapper (the home page's sections are direct children of <body>). */
+  main?: boolean;
+}
+const { page, noindex = false, type, chrome = true, invite = true, main = true, footerEmail = true, footerPrivacy = false, inter600 = false } = Astro.props;
+const r = page ? route(page) : undefined;
+const title = Astro.props.title ?? r?.title ?? site.name;
+const description = Astro.props.description ?? r?.description ?? site.description;
+const ogTitle = Astro.props.ogTitle ?? r?.ogTitle;
+const ogDescription = Astro.props.ogDescription ?? r?.ogDescription;
+const image = Astro.props.image ?? r?.image;
+const path = noindex ? undefined : (Astro.props.path ?? r?.path);
+const jsonLd = [...(page === 'home' ? [organization(), website()] : []), ...(Astro.props.jsonLd ?? [])];
+---
+<!doctype html>
+<html lang={site.lang}>
+<head>
+  <Head
+    title={title}
+    description={description}
+    ogTitle={ogTitle}
+    ogDescription={ogDescription}
+    path={path}
+    image={image}
+    imageAlt={Astro.props.imageAlt ?? r?.imageAlt}
+    imageWidth={Astro.props.imageWidth}
+    imageHeight={Astro.props.imageHeight}
+    type={type}
+    author={Astro.props.author}
+    published={Astro.props.published}
+    noindex={noindex}
+    inter600={inter600}
+    jsonLd={jsonLd}
+  />
+  <slot name="head" />
+</head>
+<body>
+  {chrome && <SiteHeader current={Astro.props.current ?? page} />}
+  {main && chrome ? <main><slot /></main> : <slot />}
+  {chrome && invite && <Invite />}
+  {chrome && <SiteFooter email={footerEmail} privacy={footerPrivacy} />}
+  {chrome && <script>import '../scripts/menu';</script>}
+</body>
+</html>

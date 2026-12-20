@@ -1,0 +1,82 @@
+---
+/* One page per Markdown file in src/content/posts, at /post-<slug>.html. */
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { allPosts, longDate, kicker, urlOf, authorList, type Post } from '../lib/posts';
+import { article } from '../lib/structured-data';
+import { site } from '../site.config';
+
+export async function getStaticPaths() {
+  return (await allPosts()).map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props as { post: Post };
+const d = post.data;
+const { Content } = await render(post);
+const path = urlOf(post);
+const origin = (Astro.site?.href ?? site.url).replace(/\/+$/, '');
+const url = origin + path;
+const shareTitle = d.title;
+const lightBandStyle = d.special ? 'padding-top:3.5rem' : 'margin-top:-12vw;padding-top:calc(12vw + 3.5rem)';
+---
+<Base
+  current="blog"
+  title={`${d.seoTitle} · EMET`}
+  ogTitle={d.title}
+  description={d.description}
+  ogDescription={d.ogDescription}
+  path={path}
+  type="article"
+  author={d.author}
+  published={d.published}
+  image={d.image}
+  imageAlt={d.imageAlt}
+  imageWidth={d.imageWidth}
+  imageHeight={d.imageHeight}
+  inter600={d.inter600}
+  footerEmail={d.footerEmail}
+  jsonLd={[article({
+    type: 'BlogPosting',
+    headline: d.title,
+    description: d.description,
+    url: path,
+    datePublished: d.published,
+    author: authorList(d.author).map((name) => ({ name })),
+    image: [`/${d.image}`],
+  })]}
+>
+  <section class="intro">
+    <div class="intro-inner">
+      <p class="mv-label">{kicker(post)}</p>
+      <h1>{d.title}</h1>
+      <p class="post-meta">{d.byPrefix ? 'By ' : ''}{d.author} &middot; {longDate(d.published)} &middot; {d.readMinutes} min read</p>
+    </div>
+  </section>
+  {!d.special && (
+    <div class="post-hero-img"><span class="photo-mark" style={d.heroFlat ? 'border-radius:0' : undefined}><img src={`/${d.image}`} alt={d.imageAlt} width={d.imageWidth} height={d.imageHeight}></span></div>
+  )}
+  <section class="light-band" style={lightBandStyle}>
+    <article class="prose essay">
+      <Content />
+      <div class="share">
+        <button class="share-btn share-one" type="button" data-url={url} data-title={shareTitle} aria-label="Share this article"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.6"></circle><circle cx="6" cy="12" r="2.6"></circle><circle cx="18" cy="19" r="2.6"></circle><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3"></path></svg><span>Share</span></button>
+      </div>
+      <p class="follow-lab"><a class="follow-lab-link" href={site.organization.sameAs[0]} target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="3.5"></rect><path d="M7.5 10.5v6M7.5 7.4v.1M11.2 16.5v-6M11.2 13.2c0-1.7 1-2.9 2.6-2.9s2.4 1 2.4 2.7v3.5"></path></svg>Follow EMET on LinkedIn for new posts</a></p>
+      <a class="all-link back" href="/blog.html">&larr; All posts</a>
+    </article>
+  </section>
+  <script>
+    document.querySelectorAll<HTMLElement>('.share-one').forEach((b) => {
+      b.addEventListener('click', () => {
+        const label = b.querySelector('span')!;
+        const url = b.dataset.url!, title = b.dataset.title!;
+        const copied = () => { label.textContent = 'Link copied'; setTimeout(() => { label.textContent = 'Share'; }, 2200); };
+        const copy = () => {
+          if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(url).then(copied, () => { prompt('Copy this link:', url); });
+          else prompt('Copy this link:', url);
+        };
+        if (navigator.share) navigator.share({ title, url }).catch((e) => { if (e && e.name !== 'AbortError') copy(); });
+        else copy();
+      });
+    });
+  </script>
+</Base>

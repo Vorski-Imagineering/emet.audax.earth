@@ -1,0 +1,32 @@
+# Build once and publish only dist/ to GitHub Pages, on every push to main.
+#
+# HELD until the switch-over: the job runs only when the repository variable
+# PAGES_FROM_ACTIONS is 'true'. Until then pages.yml keeps publishing docs/ (it is skipped
+# once the variable is set), so merging this file changes nothing visitors see.
+# Switch: gh variable set PAGES_FROM_ACTIONS --body true && gh workflow run deploy.yml
+# Rollback: gh variable set PAGES_FROM_ACTIONS --body false && gh workflow run pages.yml
+# Pages source is already "GitHub Actions"; no setting changes. See migration/README.md.
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: vars.PAGES_FROM_ACTIONS == 'true'
+    uses: Vorski-Imagineering/calliope-vox/.github/workflows/astro-deploy.yml@v1
+    with:
+      site: https://emet.audax.earth
+      cname: true
+      extra-check: node scripts/check-routes.mjs

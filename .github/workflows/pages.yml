@@ -6,6 +6,10 @@ name: Deploy Pages
 # build — upload-pages-artifact just packages the directory and deploy-pages
 # ships it.
 #
+# Held while the Astro migration is pending: this job (the old docs/ site) runs only until the
+# repository variable PAGES_FROM_ACTIONS is set to 'true'; from then on deploy.yml publishes
+# the Astro build instead. Unset or set it back to 'false' to roll back (see migration/README.md).
+#
 # Requires Settings -> Pages -> Source = "GitHub Actions". The legacy
 # branch-source builder runs Jekyll and will fail on this layout.
 
@@ -27,6 +31,7 @@ concurrency:
 
 jobs:
   deploy:
+    if: vars.PAGES_FROM_ACTIONS != 'true'
     name: Deploy docs/ to Pages
     runs-on: ubuntu-latest
     environment:

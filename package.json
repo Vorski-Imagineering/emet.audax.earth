@@ -1,0 +1,25 @@
+{
+  "name": "emet-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync-assets": "node scripts/sync-assets.mjs",
+    "tokens": "node scripts/tokens-css.mjs",
+    "dev": "npm run sync-assets && npm run tokens && astro dev",
+    "build": "npm run sync-assets && npm run tokens && astro build",
+    "preview": "astro preview",
+    "check": "npm run tokens && astro check",
+    "check:site": "node scripts/check-site.mjs"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "astro": "^7.5.2",
+    "pixelmatch": "^8.0.0",
+    "playwright": "^1.66.1",
+    "pngjs": "^7.0.0",
+    "typescript": "^6.0.3"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8"
+  }
+}

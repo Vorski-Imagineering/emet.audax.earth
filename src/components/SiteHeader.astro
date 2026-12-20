@@ -1,0 +1,20 @@
+---
+/* The fixed bottom menu bar. `current` is the nav key of the page ("blog" for every post). */
+import { navPages, href, type RouteKey } from '../lib/routes';
+interface Props { current?: RouteKey }
+const { current } = Astro.props;
+---
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="/" aria-label="EMET home">
+      <img src="/logo-inline-dark.png" alt="EMET">
+      <img class="cursor" src="/logo-inline-cursor.png" alt="" aria-hidden="true">
+    </a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      {navPages().map((p) => (
+        <a class={p.key === 'contact' ? 'cta' : undefined} href={href(p.key)} aria-current={p.key === current ? 'page' : undefined}>{p.label}</a>
+      ))}
+    </nav>
+  </div>
+</header>

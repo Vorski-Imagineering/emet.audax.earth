@@ -31,7 +31,7 @@ export const ROUTES = {
     path: '/',
     nav: 'Home',
     title: 'EMET — A Living Lab for Human–AI Collaboration',
-    description: 'EMET is a living lab and consultancy practising empathic agent design: building AI agents that read context well, respond to people as people, and fail gracefully.',
+    description: 'EMET is a living lab and consultancy practising empathic agent design: building agents that read context well, respond to people as people, and fail gracefully.',
     ogDescription: 'A living lab and consultancy practising empathic agent design.',
     llms: 'overview of EMET and the living lab',
   },

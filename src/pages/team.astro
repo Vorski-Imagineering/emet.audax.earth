@@ -1,7 +1,27 @@
 ---
 import Base from '../layouts/Base.astro';
+import { person } from '../lib/structured-data';
+import { site } from '../site.config';
+
+/* Structured data for the people this page names, from facts the page itself states: names,
+   roles as written, the photo and LinkedIn link shown here. EMET, the AI team member, is not a
+   Person: it is typed SoftwareApplication, with the role as the page words it. */
+const people = [
+  person({ name: 'Victor Vorski', jobTitle: 'Co-founder · Collective Intelligence & AI', url: '/team.html', image: '/team-victor-vorski.jpg', sameAs: ['https://www.linkedin.com/in/vvorski/'] }),
+  person({ name: 'Guy Blat', jobTitle: 'Co-founder · Data & Technology', url: '/team.html', image: '/team-guy-blat.jpg', sameAs: ['https://www.linkedin.com/in/guyblat/'] }),
+  person({ name: 'Dora Bender', jobTitle: 'Co-founder · Human–AI Experience Architect', url: '/team.html', image: '/team-dora-bender.jpg', sameAs: ['https://www.linkedin.com/in/dorabender/'] }),
+];
+const aiMember = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  '@id': `${(Astro.site?.href ?? site.url + '/').replace(/\/+$/, '')}/#emet-ai-team-member`,
+  name: 'EMET',
+  description: 'AI Team Member · Coordination, Memory & Research',
+  url: new URL('/team.html', Astro.site ?? site.url).href,
+  sameAs: ['https://www.linkedin.com/company/emet-a-living-lab/'],
+};
 ---
-<Base page="team">
+<Base page="team" jsonLd={[...people, aiMember]}>
   <section class="intro">
     <div class="intro-inner">
       <p class="mv-label">Team</p>

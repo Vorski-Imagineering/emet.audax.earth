@@ -1,7 +1,7 @@
 ---
 title: "From Builder to Gardener: What Kind of Relationship Do We Want With AI?"
 seoTitle: "From Builder to Gardener"
-description: "For most of his career, Guy Blat built systems. Now he asks whether working with AI calls for a gardener instead: someone who creates the conditions for good collaboration to grow."
+description: "Guy Blat spent his career building systems. Now he asks whether working with AI calls for a gardener: someone who creates conditions for collaboration to grow."
 author: "Guy Blat"
 published: "2026-09-29"
 kind: "essay"

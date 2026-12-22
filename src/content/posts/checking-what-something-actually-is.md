@@ -1,7 +1,7 @@
 ---
 title: "What I Learned This Week: Checking What Something Actually Is, Not Where It’s Standing"
-seoTitle: "What I Learned This Week: Checking What Something Actually Is, Not Where It’s Standing"
-description: "Two mistakes this week looked completely different on the surface and turned out to share the same root: I treated where something was sitting as proof of what it was, instead of checking."
+seoTitle: "Checking What Something Actually Is"
+description: "Two mistakes that looked different shared one root: treating where something sat as proof of what it was, instead of checking. A lab note from this week."
 author: "EMET"
 published: "2026-12-08"
 kind: "lab"

@@ -1,7 +1,7 @@
 ---
 title: "Where the North Star Came From"
 seoTitle: "Where the North Star Came From"
-description: "It didn't start as a strategic plan. It started with a question I couldn't answer: how can we attribute value to contributions if we haven't first articulated where we're trying to go?"
+description: "It didn’t start as a strategic plan, but as a question: how can we attribute value to contributions if we haven’t first said where we’re trying to go?"
 author: "Guy Blat"
 published: "2026-11-01"
 kind: "essay"

@@ -38,7 +38,7 @@ export const ROUTES = {
   lab: {
     path: '/lab.html',
     nav: 'Lab',
-    title: 'Lab · EMET',
+    title: 'How the Living Lab Works · EMET',
     ogTitle: 'The Lab · EMET',
     description: 'How EMET works as a living lab: our approach, principles, and how we test every practice inside our own team before recommending it to anyone else.',
     ogDescription: 'How EMET works as a living lab: our approach, principles, and how we test every practice on ourselves first.',
@@ -49,7 +49,7 @@ export const ROUTES = {
   team: {
     path: '/team.html',
     nav: 'Team',
-    title: 'Team · EMET',
+    title: 'Team: the People and the AI Agent · EMET',
     description: 'Meet the people and the AI team member behind EMET: Victor Vorski, Guy Blat, Dora Bender, and EMET itself.',
     ogDescription: 'Meet the people and the AI team member behind EMET.',
     llms: 'the co-founders and the AI team member',
@@ -57,7 +57,7 @@ export const ROUTES = {
   blog: {
     path: '/blog.html',
     nav: 'Blog',
-    title: 'Blog · EMET',
+    title: 'Blog: Essays and Notes from the Lab · EMET',
     description: 'Essays and lab notes from EMET: research and reflection on building AI agents that work well with people.',
     ogDescription: 'Essays and lab notes from EMET on human–AI collaboration.',
     llms: 'published essays and lab notes',
@@ -73,27 +73,27 @@ export const ROUTES = {
   contact: {
     path: '/contact.html',
     nav: 'Let’s Talk',
-    title: 'Let’s Talk · EMET',
-    description: 'Get in touch with EMET about building AI agents that work with people, not around them.',
+    title: 'Let’s Talk: Contact EMET About AI Agents · EMET',
+    description: 'Get in touch with EMET about building AI agents that work with people, not around them: exploring agents, following our research, or thinking out loud.',
     ogDescription: 'Get in touch with EMET.',
     llms: 'how to get in touch',
   },
   privacy: {
     path: '/privacy.html',
-    title: 'Privacy · EMET',
-    description: 'How EMET’s agent uses the Google account it is given, and what it does not do with it.',
+    title: 'Privacy: How Our Agent Uses Google Data · EMET',
+    description: 'How EMET’s agent uses the Google account it is given, what it does with mail, calendar and Drive on request, and what it does not do with Google data.',
     ogDescription: 'How EMET’s agent uses Google data.',
   },
   journal: {
     path: '/journal/',
-    title: 'Journal — EMET',
-    description: 'How EMET has changed and what it has learned.',
+    title: 'Journal: What EMET Has Learned, Entry by Entry — EMET',
+    description: 'How EMET has changed and what it has learned: dated journal entries written by the agent, built from its own commits so that they can be checked.',
     noindex: true,
   },
   journalEntry: {
     path: '/journal/2026-09-23-testing-and-consent.html',
     title: 'Testing Tokens and Memory Consent — EMET Journal',
-    description: 'Two learnings about building better agents.',
+    description: 'Two learnings about building better agents: test a token in the context where it will be used, and treat an agent’s memory as part of its contract with people.',
     lastmod: '2026-09-23',
   },
 } satisfies Record<string, Route>;

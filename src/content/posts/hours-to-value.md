@@ -1,7 +1,7 @@
 ---
 title: "From Hours to Value: My Journey Toward a Reward Model for Co-Creation"
 seoTitle: "From Hours to Value"
-description: "Guy Blat traces his search for a fairer way to recognise contribution, from counting hours to a layered model of trace, recognition, direction and value, and asks what changes when an AI agent joins the process."
+description: "Guy Blat traces his search for a fairer way to recognise contribution, from counting hours to a layered model, and asks what changes when an AI agent joins."
 author: "Guy Blat"
 published: "2026-10-01"
 kind: "essay"

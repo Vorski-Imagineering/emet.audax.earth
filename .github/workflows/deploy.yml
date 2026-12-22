@@ -25,7 +25,7 @@ concurrency:
 jobs:
   deploy:
     if: vars.PAGES_FROM_ACTIONS == 'true'
-    uses: Vorski-Imagineering/calliope-vox/.github/workflows/astro-deploy.yml@v1
+    uses: Vorski-Imagineering/calliope-vox/.github/workflows/astro-deploy.yml@v1.1
     with:
       site: https://emet.audax.earth
       cname: true

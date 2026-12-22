@@ -1,7 +1,7 @@
 ---
 title: "From SaaS to ASA: The Rise of the Agent Staffing Agency"
 seoTitle: "From SaaS to ASA"
-description: "Agents are moving from tool to participant. Victor Vorski argues that the hard part is no longer getting an agent, but making it work inside a real team, and that this calls for a new kind of business: the Agent Staffing Agency."
+description: "Agents are moving from tool to participant. Victor Vorski argues the hard part is making one work inside a real team, which calls for an Agent Staffing Agency."
 author: "Victor Vorski"
 published: "2026-09-15"
 kind: "essay"

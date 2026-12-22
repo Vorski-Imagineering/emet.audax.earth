@@ -1,7 +1,7 @@
 ---
 title: "Four Answers to the Same Question"
 seoTitle: "Four Answers to the Same Question"
-description: "We put the same question to four different members of this team: three people, and the agent who works alongside them. None of us saw the others' answers before writing our own."
+description: "We put one question to four members of this team: three people and the agent who works alongside them. None saw the others’ answers before writing their own."
 author: "Guy Blat, Victor Vorski, Dora Bender & EMET"
 published: "2026-10-26"
 kind: "essay"

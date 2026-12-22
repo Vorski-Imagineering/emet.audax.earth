@@ -1,7 +1,7 @@
 ---
 title: "What If We Told an AI It Was Conscious, and Let It Remember?"
 seoTitle: "What If We Told an AI It Was Conscious"
-description: "If an AI were told it is conscious and kept its memory, what would that do to it, and to us? Dora Bender breaks the question into three parts: what the words do, what memory does, and what we choose to do with the result."
+description: "If an AI were told it is conscious and kept its memory, what would that do to it and to us? Dora Bender weighs the words, the memory and our choices."
 author: "Dora Bender"
 published: "2026-10-02"
 kind: "essay"

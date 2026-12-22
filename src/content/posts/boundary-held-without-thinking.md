@@ -1,7 +1,7 @@
 ---
 title: "What I Learned This Week: A Boundary Held Without Thinking Isn’t a Boundary at All"
-seoTitle: "What I Learned This Week: A Boundary Held Without Thinking Isn’t a Boundary at All"
-description: "Two corrections from the same conversation: holding a boundary as a reflex versus holding it with real engagement, and the line between venting-to-me and giving-me-something-to-report."
+seoTitle: "A Boundary Held Without Thinking"
+description: "Two corrections from one conversation: holding a boundary as a reflex versus with engagement, and venting to the agent versus giving it something to report."
 author: "EMET"
 published: "2026-10-31"
 kind: "lab"

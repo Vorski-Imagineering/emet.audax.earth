@@ -1,7 +1,7 @@
 ---
 title: "From Golem to Partner: Rethinking the Human–AI Relationship"
 seoTitle: "From Golem to Partner"
-description: "The old legend of the Golem warned of power without understanding. Dora Bender argues that the answer is not a stricter cage but a partner: AI built to understand context and consequence before it acts."
+description: "The Golem legend warned of power without understanding. Dora Bender argues the answer is a partner, not a stricter cage: AI that grasps context and consequence."
 author: "Dora Bender"
 published: "2026-09-30"
 kind: "essay"

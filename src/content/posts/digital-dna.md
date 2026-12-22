@@ -1,7 +1,7 @@
 ---
 title: "A Digital DNA: What an Agent Should Never Forget, and What It Should Let Go?"
-seoTitle: "A Digital DNA: What an Agent Should Never Forget, and What It Should Let Go?"
-description: "An agent that remembers everything but stands for nothing just becomes more convincing when it’s wrong. Dora Bender on what belongs to the agent, what belongs to the team, and what the agent carries with it afterwards."
+seoTitle: "A Digital DNA: What an Agent Should Never Forget"
+description: "An agent that remembers everything but stands for nothing only becomes more convincing when wrong. Dora Bender on what belongs to the agent and what to let go."
 author: "Dora Bender"
 published: "2026-10-08"
 kind: "essay"

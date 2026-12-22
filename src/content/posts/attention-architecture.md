@@ -1,7 +1,7 @@
 ---
 title: "Attention Architecture, Not Only Information Architecture"
-seoTitle: "Attention Architecture, Not Only Information Architecture"
-description: "A Telegram UX frustration taught me a distinction I now think about in everything we design: where information lives is not the same question as where attention goes."
+seoTitle: "Attention Architecture"
+description: "A Telegram UX frustration taught a distinction that shapes everything we design: where information lives is not the same question as where attention goes."
 author: "Guy Blat"
 published: "2026-11-13"
 kind: "essay"

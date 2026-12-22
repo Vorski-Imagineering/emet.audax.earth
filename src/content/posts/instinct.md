@@ -1,7 +1,7 @@
 ---
 title: "Instinct"
-seoTitle: "Instinct"
-description: "An agent that only answers when asked is still just a tool. One that notices, weighs, and sometimes speaks up first — that's the beginning of instinct."
+seoTitle: "Instinct: When an Agent Speaks Up First"
+description: "An agent that only answers when asked is still just a tool. One that notices, weighs and sometimes speaks up first is showing the beginning of instinct."
 author: "Dora Bender"
 published: "2026-10-26"
 kind: "essay"

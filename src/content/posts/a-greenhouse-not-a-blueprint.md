@@ -1,7 +1,7 @@
 ---
 title: "A Greenhouse, Not a Blueprint"
 seoTitle: "A Greenhouse, Not a Blueprint"
-description: "Maybe our role isn’t to design the ideal human–AI organization. Maybe it’s to create the conditions in which new forms of collaboration can emerge, grow, and remain true to their purpose — even when money, power, conflict, and pressure enter the picture."
+description: "Maybe EMET’s role isn’t to design the ideal human–AI organization, but to create conditions where new forms of collaboration can emerge, grow and stay true."
 author: "Guy Blat"
 published: "2026-10-11"
 kind: "essay"

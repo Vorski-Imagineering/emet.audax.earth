@@ -1,7 +1,7 @@
 ---
 title: "Making Collaboration Visible"
 seoTitle: "Making Collaboration Visible"
-description: "An experiment in human collaboration, AI, and the value we create together. What if AI could help us understand not only what people do together, but what they make possible for one another?"
+description: "An experiment in human collaboration, AI and shared value: could AI help us see not only what people do together, but what they make possible for one another?"
 ogDescription: "An experiment in human collaboration, AI, and the value we create together."
 author: "Guy Blat"
 published: "2026-10-20"
